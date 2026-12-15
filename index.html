@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business Card Design Studio</title>
+  <title>Business Card — Website Construction Theme</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* =========================================
-       EASY DESIGN TOKENS (Tweak these anytime)
+       DESIGN TOKENS — IKEA / ARCHITECTURAL DRAFTING
        ========================================= */
     :root {
-      --bg-workspace: #050508;
-      --card-bg: #0b0d14;
-      --card-bg-secondary: #121624;
-      --accent-primary: #3b82f6;    /* Electric Blue */
-      --accent-secondary: #8b5cf6;  /* Cosmic Violet */
-      --text-main: #ffffff;
-      --text-muted: #94a3b8;
-      --border-subtle: rgba(255, 255, 255, 0.12);
+      --bg-workspace: #e5e7eb;
+      --card-bg: #fafafa;          /* Crisp Architectural Paper White */
+      --ink-black: #111318;        /* Structural Matte Black */
+      --ink-muted: #525866;        /* Technical Spec Gray */
+      --grid-line: rgba(17, 19, 24, 0.06);
+      --border-strong: #111318;
+      --border-light: #d1d5db;
       
+      /* IKEA / Construction Accents */
+      --accent-yellow: #ffda1a;    /* Industrial / IKEA Yellow */
+      --accent-blue: #0051ba;      /* Blueprint / IKEA Cobalt */
+
       /* Standard 3.5" x 2" at 300 DPI = 1050px x 600px */
       --card-width: 1050px;
       --card-height: 600px;
@@ -34,7 +37,7 @@
 
     body {
       background-color: var(--bg-workspace);
-      color: var(--text-main);
+      color: var(--ink-black);
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
       display: flex;
@@ -46,276 +49,382 @@
     }
 
     .label {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--ink-muted);
       margin-bottom: 12px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* =========================================
-       BASE CARD SHELL (Exact 3.5 x 2 Ratio)
+       BASE CARD SHELL (3.5" x 2" Ratio)
        ========================================= */
     .card {
       width: var(--card-width);
       height: var(--card-height);
-      background: var(--card-bg);
+      background-color: var(--card-bg);
+      /* Subtle architectural drafting grid */
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 30px 30px;
       position: relative;
       overflow: hidden;
-      border-radius: 16px; /* Preview rounding; square off if printer requires full bleed */
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--border-subtle);
+      border-radius: 6px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 64px 72px;
+      padding: 44px 52px;
     }
 
-    /* Subtle Tech Grid + Ambient Glow */
-    .card::before {
-      content: "";
+    /* Corner Drafting Crop Marks */
+    .crop-mark {
       position: absolute;
-      inset: 0;
-      background-image: 
-        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      opacity: 0.45;
-      pointer-events: none;
-    }
-
-    .glow-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
+      width: 18px;
+      height: 18px;
+      border-color: var(--ink-black);
+      border-style: solid;
       pointer-events: none;
       opacity: 0.45;
     }
+    .crop-tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
+    .crop-tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
+    .crop-bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; }
+    .crop-br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
 
     /* =========================================
-       FRONT OF CARD
+       FRONT OF CARD — FLAT-PACK WIREFRAME ASSEMBLY
        ========================================= */
-    .card-front .glow-1 {
-      width: 420px;
-      height: 420px;
-      background: var(--accent-primary);
-      top: -160px;
-      right: -100px;
-    }
-
-    .card-front .glow-2 {
-      width: 340px;
-      height: 340px;
-      background: var(--accent-secondary);
-      bottom: -160px;
-      left: -80px;
-    }
-
-    .front-top {
+    .front-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 2;
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 18px;
     }
 
-    .badge {
+    .spec-tag {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
       text-transform: uppercase;
-      color: #cbd5e1;
+      letter-spacing: 0.06em;
+      background: var(--accent-yellow);
+      color: var(--ink-black);
+      padding: 6px 14px;
+      border: 2px solid var(--border-strong);
     }
 
-    .badge-dot {
+    .step-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Main Wireframe Construction Zone */
+    .front-body {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    .brand-box {
+      border: 2px dashed var(--ink-black);
+      background: #ffffff;
+      padding: 32px 36px;
+      position: relative;
+    }
+
+    /* Wireframe Selection Handles */
+    .handle {
+      position: absolute;
       width: 10px;
       height: 10px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-      box-shadow: 0 0 12px var(--accent-primary);
+      background: #ffffff;
+      border: 2px solid var(--accent-blue);
     }
+    .h-tl { top: -6px; left: -6px; }
+    .h-tr { top: -6px; right: -6px; }
+    .h-bl { bottom: -6px; left: -6px; }
+    .h-br { bottom: -6px; right: -6px; }
 
-    .logo-mark {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Space Grotesk', sans-serif;
+    .dimension-label {
+      position: absolute;
+      top: -13px;
+      left: 16px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
       font-weight: 700;
-      font-size: 26px;
-      color: #fff;
-      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+      padding: 2px 8px;
+      letter-spacing: 0.05em;
     }
 
-    .front-center {
-      z-index: 2;
-      margin-top: 12px;
+    .brand-title {
+      font-size: 62px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink-black);
     }
 
-    .brand-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 76px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      background: linear-gradient(to right, #ffffff 45%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .tagline {
-      font-size: 26px;
-      color: var(--text-muted);
-      margin-top: 16px;
-      font-weight: 400;
-      max-width: 780px;
+    .brand-sub {
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink-muted);
       line-height: 1.4;
     }
 
-    .front-bottom {
+    /* IKEA-Style Assembly Diagram Box on Right */
+    .assembly-card {
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .assembly-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      z-index: 2;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 24px;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--border-light);
+      padding-bottom: 8px;
     }
 
-    .website-placeholder {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
+    .assembly-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
       font-weight: 600;
-      color: #e2e8f0;
-      letter-spacing: 0.02em;
     }
 
-    .website-placeholder span {
-      color: var(--accent-primary);
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink-black);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .location-tag {
-      font-size: 18px;
-      color: var(--text-muted);
+    .step-row.active .step-num {
+      background: var(--accent-blue);
+    }
+
+    .front-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid var(--border-strong);
+      padding-top: 16px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .url-pill {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-black);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .url-pill span {
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-size: 12px;
+      padding: 4px 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-meta {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
     }
 
     /* =========================================
-       BACK OF CARD
+       BACK OF CARD — INSTRUCTION MANUAL / SPEC SHEET
        ========================================= */
     .card-back {
-      flex-direction: row;
-      align-items: stretch;
-      gap: 56px;
-    }
-
-    .card-back .glow-1 {
-      width: 450px;
-      height: 450px;
-      background: var(--accent-secondary);
-      bottom: -200px;
-      right: -120px;
-      opacity: 0.35;
+      padding: 44px 52px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 40px;
     }
 
     .back-left {
-      flex: 1.35;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      z-index: 2;
     }
 
-    .person-block h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 42px;
+    .manual-header {
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 16px;
+    }
+
+    .manual-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
     }
 
-    .person-block p {
-      font-size: 20px;
-      color: var(--accent-primary);
-      font-weight: 500;
-      margin-top: 6px;
+    .person-name {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
     }
 
-    .services-list {
-      list-style: none;
+    .person-role {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Parts / Services Checklist Table */
+    .parts-table {
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      margin: 18px 0;
+    }
+
+    .parts-row {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin: 24px 0;
-    }
-
-    .services-list li {
-      font-size: 20px;
-      color: #e2e8f0;
-      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 16px;
+      font-weight: 600;
     }
 
-    .services-list li::before {
-      content: "→";
-      color: var(--accent-primary);
+    .parts-row:last-child {
+      border-bottom: none;
+    }
+
+    .part-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
       font-weight: 700;
+      background: #f3f4f6;
+      padding: 3px 8px;
+      border: 1px solid var(--border-light);
+      color: var(--ink-black);
     }
 
-    .contact-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 19px;
-      color: var(--text-muted);
+    .contact-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
     }
 
-    .contact-grid strong {
-      color: #ffffff;
-      font-weight: 500;
+    .contact-item {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      padding: 10px 14px;
     }
 
+    .contact-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-item strong {
+      font-size: 15px;
+      color: var(--ink-black);
+    }
+
+    /* Right Side: IKEA-style Scan / Assembly Box */
     .back-right {
-      flex: 0.75;
+      border: 2px solid var(--border-strong);
+      background: var(--accent-yellow);
+      padding: 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px;
-      z-index: 2;
+      justify-content: space-between;
       text-align: center;
     }
 
-    .qr-placeholder {
+    .scan-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--ink-black);
+      color: #ffffff;
+      padding: 5px 12px;
+      width: 100%;
+      letter-spacing: 0.06em;
+    }
+
+    .qr-box {
       width: 210px;
       height: 210px;
-      border-radius: 16px;
-      border: 2px dashed rgba(255, 255, 255, 0.25);
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(0, 0, 0, 0.35);
-      color: var(--text-muted);
-      font-size: 16px;
-      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      gap: 6px;
     }
 
-    .qr-caption {
-      margin-top: 20px;
-      font-size: 17px;
-      font-weight: 500;
-      color: #cbd5e1;
-      line-height: 1.35;
+    .qr-box span {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .qr-box small {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .scan-note {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.3;
     }
   </style>
 </head>
@@ -323,63 +432,116 @@
 
   <!-- FRONT -->
   <div>
-    <div class="label">Front — 3.5" × 2" (1050 × 600px)</div>
-    <div class="card card-front">
-      <div class="glow-orb glow-1"></div>
-      <div class="glow-orb glow-2"></div>
+    <div class="label">FRONT — 3.5" × 2" // DRAFTING VIEW</div>
+    <div class="card">
+      <div class="crop-mark crop-tl"></div>
+      <div class="crop-mark crop-tr"></div>
+      <div class="crop-mark crop-bl"></div>
+      <div class="crop-mark crop-br"></div>
 
-      <div class="front-top">
-        <div class="badge">
-          <span class="badge-dot"></span>
-          Web Design &amp; AI Solutions
+      <div class="front-header">
+        <div class="spec-tag">■ SITE BUILDER // IN PROGRESS</div>
+        <div class="step-counter">REV 01 — 3.5" × 2.0"</div>
+      </div>
+
+      <div class="front-body">
+        <div class="brand-box">
+          <div class="handle h-tl"></div>
+          <div class="handle h-tr"></div>
+          <div class="handle h-bl"></div>
+          <div class="handle h-br"></div>
+          <div class="dimension-label">&lt;header&gt; 620px × auto</div>
+
+          <h1 class="brand-title">[BRAND NAME]</h1>
+          <p class="brand-sub">Custom websites built from the ground up for local businesses.</p>
         </div>
-        <div class="logo-mark">&lt;/&gt;</div>
+
+        <div class="assembly-card">
+          <div class="assembly-header">
+            <span>BUILD STEPS</span>
+            <span>01—03</span>
+          </div>
+          <div class="assembly-steps">
+            <div class="step-row">
+              <div class="step-num">1</div>
+              <span>Wireframe &amp; Design</span>
+            </div>
+            <div class="step-row active">
+              <div class="step-num">2</div>
+              <span>Code &amp; Assemble</span>
+            </div>
+            <div class="step-row">
+              <div class="step-num">3</div>
+              <span>Launch Live</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="front-center">
-        <h1 class="brand-name">[YOUR BRAND]</h1>
-        <p class="tagline">High-converting custom websites &amp; automated AI tools built for modern businesses.</p>
-      </div>
-
-      <div class="front-bottom">
-        <div class="website-placeholder"><span>https://</span>yourwebsite.com</div>
-        <div class="location-tag">South Florida • Worldwide</div>
+      <div class="front-footer">
+        <div class="url-pill">
+          <span>LIVE</span>
+          yourwebsite.com
+        </div>
+        <div class="footer-meta">SOUTH FLORIDA // WEB STUDIO</div>
       </div>
     </div>
   </div>
 
   <!-- BACK -->
   <div>
-    <div class="label">Back — 3.5" × 2" (1050 × 600px)</div>
+    <div class="label">BACK — 3.5" × 2" // ASSEMBLY SPEC SHEET</div>
     <div class="card card-back">
-      <div class="glow-orb glow-1"></div>
+      <div class="crop-mark crop-tl"></div>
+      <div class="crop-mark crop-tr"></div>
+      <div class="crop-mark crop-bl"></div>
+      <div class="crop-mark crop-br"></div>
 
       <div class="back-left">
-        <div class="person-block">
-          <h2>Matthew Osorio</h2>
-          <p>Founder &amp; Web Developer</p>
+        <div class="manual-header">
+          <div class="manual-kicker">BUILDER // CONTACT SPEC</div>
+          <h2 class="person-name">Matthew Osorio</h2>
+          <div class="person-role">Web Designer &amp; Developer</div>
         </div>
 
-        <ul class="services-list">
-          <li>Custom Business Websites</li>
-          <li>E-Commerce &amp; Shopify Stores</li>
-          <li>24/7 AI Customer Chatbots</li>
-          <li>Google Business Optimization</li>
-        </ul>
+        <div class="parts-table">
+          <div class="parts-row">
+            <span>Custom Business Website</span>
+            <span class="part-code">MOD-01</span>
+          </div>
+          <div class="parts-row">
+            <span>Online Store / E-Commerce</span>
+            <span class="part-code">MOD-02</span>
+          </div>
+          <div class="parts-row">
+            <span>Website Redesign &amp; Speed Fix</span>
+            <span class="part-code">MOD-03</span>
+          </div>
+          <div class="parts-row">
+            <span>Google Business Setup</span>
+            <span class="part-code">MOD-04</span>
+          </div>
+        </div>
 
-        <div class="contact-grid">
-          <div><strong>Phone:</strong> 954-243-5548</div>
-          <div><strong>Email:</strong> hello@yourwebsite.com</div>
-          <div><strong>Web:</strong> yourwebsite.com</div>
+        <div class="contact-strip">
+          <div class="contact-item">
+            <span>DIRECT PHONE</span>
+            <strong>954-243-5548</strong>
+          </div>
+          <div class="contact-item">
+            <span>EMAIL</span>
+            <strong>hello@yourwebsite.com</strong>
+          </div>
         </div>
       </div>
 
       <div class="back-right">
-        <div class="qr-placeholder">
+        <div class="scan-badge">STEP 01: SCAN TO START</div>
+        <div class="qr-box">
           <span>[ QR CODE ]</span>
-          <small>Placeholder</small>
+          <small>yourwebsite.com</small>
         </div>
-        <p class="qr-caption">Scan to view portfolio<br>&amp; get a free quote</p>
+        <div class="scan-note">See a live website<br>being built</div>
       </div>
     </div>
   </div>
