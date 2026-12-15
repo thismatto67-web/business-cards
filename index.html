@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Websites That Work — Card Preview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0d0d12;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 40px 20px;
+    }
+
+    .status {
+      font-size: 14px;
+      color: #a78bfa;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cards-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+    }
+
+    /* Exact 3.75" x 2.25" ratio (includes 0.125" bleed on each side) */
+    .card {
+      width: 562.5px;
+      height: 337.5px;
+      background: radial-gradient(circle at 50% 100%, #1a1033 0%, #07050e 75%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Safe-zone guide (hide before taking final screenshot) */
+    .safe-zone {
+      position: absolute;
+      inset: 37.5px;
+      border: 1px dashed rgba(167, 139, 250, 0.35);
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span {
+      color: #a78bfa;
+    }
+
+    p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="status">● GitHub + Vercel Connection Active</div>
+
+  <div class="cards-wrapper">
+    <!-- FRONT -->
+    <div class="card" id="card-front">
+      <div class="safe-zone"></div>
+      <h1>Websites <span>That Work</span></h1>
+      <p>Front Preview — Ready to Design</p>
+    </div>
+
+    <!-- BACK -->
+    <div class="card" id="card-back">
+      <div class="safe-zone"></div>
+      <h1>QR &amp; Contact</h1>
+      <p>Back Preview — Ready to Design</p>
+    </div>
+  </div>
+</body>
+</html>
